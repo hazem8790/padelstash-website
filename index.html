@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Padel Stash – Padel Rackets, Shoes & Apparel in Lebanon</title>
-<meta name="description" content="Padel Stash – padel rackets, shoes, apparel and bags in Lebanon. 2027 rackets from Adidas, Bullpadel and NOX. 100% authentic. Order on WhatsApp +961 70 518 448.">
+<title>Padel Stash – 2027 Padel Rackets in Lebanon</title>
+<meta name="description" content="Padel Stash – 2027 padel rackets in Lebanon from Adidas, Bullpadel and NOX. 100% authentic. Order on WhatsApp +961 70 518 448.">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Padel Stash">
 <meta property="og:title" content="Padel Stash – Padel Gear Lebanon">
-<meta property="og:description" content="2027 padel rackets from Adidas, Bullpadel & NOX, plus shoes, apparel and bags. 100% authentic. Order on WhatsApp.">
+<meta property="og:description" content="2027 padel rackets from Adidas, Bullpadel & NOX. 100% authentic. Order on WhatsApp.">
 <meta property="og:image" content="https://padelstashlb.com/images/icons/share-image.jpg">
 <meta property="og:url" content="https://padelstashlb.com/">
 <link rel="canonical" href="https://padelstashlb.com/">
@@ -625,7 +625,7 @@ footer h5::after{content:"";display:block;width:28px;height:3px;background:var(-
   <div class="wrap">
     <form class="sp-form" id="spForm" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="spq" type="search" placeholder="Search rackets, shoes, apparel, bags…" autocomplete="off" aria-label="Search products">
+      <input id="spq" type="search" placeholder="Search rackets – Metalbone, Hack, Genius…" autocomplete="off" aria-label="Search products">
       <button type="button" class="sp-close" data-close aria-label="Close search">×</button>
     </form>
     <div class="sp-tags" id="spTags"></div>
@@ -643,6 +643,11 @@ footer h5::after{content:"";display:block;width:28px;height:3px;background:var(-
 /* ================= PRODUCTS (from 261201-WEBSITE new.xlsx) =================
    n = name on website, b = brand, r = regular price (Excel), s = sale price (null = not on sale)
    Edit this list to add / change products. */
+/* ===== ON/OFF SWITCH =====
+   false = website shows RACKETS ONLY (apparel, shoes & bags are hidden but kept in the files).
+   true  = show apparel, shoes & bags again. */
+const SHOW_CLOTHING=false;
+const CLOTHING_CATS=["Men's Apparel","Women's Apparel",'Padel Apparel','Padel Shoes','Padel Bags'];
 const U='images/';
 const PRODUCTS=[
  {n:'METALBONE WHITE 27',b:'Adidas',r:435,stock:15,img:['2026/12/padel-racket-adidas-metalbone-2027-ale-galan.png','2026/12/padel-racket-adidas-metalbone-2027-ale-galan-1.png']},
@@ -695,8 +700,8 @@ const PRODUCTS=[
  {n:'GENIUS 12K XTREM ATTACK 27',b:'Nox',r:400,stock:0,img:['2026/12/PAGENIUSAT1227_1.png']},
 ].map(p=>({...p,cat:'Padel Rackets',season:'2027',img:p.img.map(x=>U+x)}))
  /* Bullpadel 2026 clothes + shoes live in bullpadel-2026.js (generated from "BULLPADEL CLOTHES AND SHOES 1 2026.xlsx") */
- .concat(typeof BULLPADEL_2026!=='undefined'?BULLPADEL_2026:[])
- .concat(typeof BULLPADEL_BAGS_2026!=='undefined'?BULLPADEL_BAGS_2026:[])
+ .concat(SHOW_CLOTHING&&typeof BULLPADEL_2026!=='undefined'?BULLPADEL_2026:[])
+ .concat(SHOW_CLOTHING&&typeof BULLPADEL_BAGS_2026!=='undefined'?BULLPADEL_BAGS_2026:[])
  .map((p,i)=>({...p,id:i,price:p.s||p.r}));
 
 const CATEGORIES=[
@@ -748,6 +753,12 @@ const inCart=k=>cart[k]||0;
 const sizeRange=p=>p.sizes&&p.sizes.length?(p.sizes.length>1?p.sizes[0]+' – '+p.sizes[p.sizes.length-1]:p.sizes[0]):'';
 
 /* ================= Render static parts ================= */
+if(!SHOW_CLOTHING){
+  const keep=x=>!CLOTHING_CATS.includes(x);
+  NAV.splice(0,NAV.length,...NAV.filter(x=>keep(x[1])));
+  CAT_TABS.splice(0,CAT_TABS.length,...CAT_TABS.filter(keep));
+  CATEGORIES.splice(0,CATEGORIES.length,...CATEGORIES.filter(x=>keep(x[2]||x[0])));
+}
 $('#navList').innerHTML=NAV.map(([n,c,b])=>`<li><a href="#shop" data-cat-link="${c}" data-brand-link="${b}">${n}</a></li>`).join('');
 $('#mnav').innerHTML=NAV.map(([n,c,b])=>`<li><a href="#shop" data-close data-cat-link="${c}" data-brand-link="${b}">${n}</a></li>`).join('');
 $('#cats').style.setProperty('--n',CATEGORIES.length);
@@ -790,6 +801,11 @@ $('#mSearch').addEventListener('submit',e=>{e.preventDefault();doSearch($('#mq')
 $('#q').addEventListener('input',e=>{if(!e.target.value){state.q='';renderGrid()}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-cat-link],[data-brand-link]');if(!a)return;
   setFilter(a.dataset.catLink||'All',a.dataset.brandLink||'All')});
+if(!SHOW_CLOTHING){
+  ['apparelCar','shoesCar','bagsCar'].forEach(id=>{const s=$('#'+id).closest('section');if(s)s.hidden=true});
+  $$('footer [data-cat-link]').forEach(a=>{if(CLOTHING_CATS.includes(a.dataset.catLink))a.closest('li').hidden=true});
+  if(CATEGORIES.length<2){const s=$('#cats').closest('section');if(s)s.hidden=true}
+}
 renderGrid();
 
 /* ================= Carousels + hero ================= */
@@ -934,7 +950,7 @@ new MutationObserver(()=>{clearTimeout(window._cmpT);window._cmpT=setTimeout(syn
 syncCmp();
 
 /* ================= Search panel ================= */
-const SP_TAGS=['Metalbone','Hack','Vertex','Genius','Shoes','Backpack','Women'];
+const SP_TAGS=SHOW_CLOTHING?['Metalbone','Hack','Vertex','Genius','Shoes','Backpack','Women']:['Metalbone','Hack','Vertex','Genius','Xplo','Neuron','Mexico'];
 $('#spTags').innerHTML='<span>Popular:</span>'+SP_TAGS.map(s=>`<button type="button" data-sptag="${s}">${s}</button>`).join('');
 function matches(q){q=q.trim().toLowerCase();if(!q)return[];const words=q.split(/\s+/);
   return PRODUCTS.filter(p=>{const h=[p.n,p.b,p.color,p.sub,p.cat,p.g,p.model].join(' ').toLowerCase();return words.every(w=>h.includes(w))})}
