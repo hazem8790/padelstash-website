@@ -5,7 +5,7 @@ const BULLPADEL_2026 = [
  {
   "n": "AVAS T-SHIRT",
   "b": "Bullpadel",
-  "r": 39,
+  "r": 40,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -35,7 +35,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CAYON T-SHIRT",
   "b": "Bullpadel",
-  "r": 32,
+  "r": 35,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -63,7 +63,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CERIS T-SHIRT",
   "b": "Bullpadel",
-  "r": 32,
+  "r": 35,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -93,7 +93,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CERIS T-SHIRT",
   "b": "Bullpadel",
-  "r": 32,
+  "r": 35,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -123,7 +123,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CETE T-SHIRT",
   "b": "Bullpadel",
-  "r": 32,
+  "r": 35,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -151,7 +151,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CETE T-SHIRT",
   "b": "Bullpadel",
-  "r": 32,
+  "r": 35,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -181,7 +181,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CORI T-SHIRT",
   "b": "Bullpadel",
-  "r": 32,
+  "r": 35,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -207,7 +207,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CORI T-SHIRT",
   "b": "Bullpadel",
-  "r": 32,
+  "r": 35,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -233,7 +233,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CORI T-SHIRT",
   "b": "Bullpadel",
-  "r": 32,
+  "r": 35,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -259,7 +259,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CUNO T-SHIRT",
   "b": "Bullpadel",
-  "r": 32,
+  "r": 35,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -285,7 +285,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CUNO T-SHIRT",
   "b": "Bullpadel",
-  "r": 32,
+  "r": 35,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -311,7 +311,7 @@ const BULLPADEL_2026 = [
  {
   "n": "TELOI T-SHIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -339,7 +339,7 @@ const BULLPADEL_2026 = [
  {
   "n": "TELOI T-SHIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -367,7 +367,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MENSA T-SHIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -397,7 +397,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MENSA T-SHIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -427,7 +427,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MENSA T-SHIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -457,7 +457,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MILON T-SHIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -483,7 +483,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MILON T-SHIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -513,7 +513,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MILON T-SHIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -543,7 +543,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MAREL T-SHIRT",
   "b": "Bullpadel",
-  "r": 46,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -569,7 +569,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MAREL T-SHIRT",
   "b": "Bullpadel",
-  "r": 46,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -595,7 +595,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MISTEL T-SHIRT",
   "b": "Bullpadel",
-  "r": 46,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -625,7 +625,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MISTEL T-SHIRT",
   "b": "Bullpadel",
-  "r": 46,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -653,7 +653,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MOSAL T-SHIRT",
   "b": "Bullpadel",
-  "r": 46,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -681,7 +681,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MARILA T-SHIRT",
   "b": "Bullpadel",
-  "r": 46,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -707,7 +707,7 @@ const BULLPADEL_2026 = [
  {
   "n": "TARIEL T-SHIRT",
   "b": "Bullpadel",
-  "r": 46,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -733,7 +733,7 @@ const BULLPADEL_2026 = [
  {
   "n": "TARIEL T-SHIRT",
   "b": "Bullpadel",
-  "r": 46,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -763,7 +763,7 @@ const BULLPADEL_2026 = [
  {
   "n": "TARIEL T-SHIRT",
   "b": "Bullpadel",
-  "r": 46,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "T-Shirt",
@@ -789,7 +789,7 @@ const BULLPADEL_2026 = [
  {
   "n": "BISOL LONG SLEEVE",
   "b": "Bullpadel",
-  "r": 53,
+  "r": 55,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Long Sleeve",
@@ -815,7 +815,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CECLAVIN SHORTS",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -841,7 +841,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CECLAVIN SHORTS",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -871,7 +871,7 @@ const BULLPADEL_2026 = [
  {
   "n": "CECLAVIN SHORTS",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -927,7 +927,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MELEA SHORTS",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -953,7 +953,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MELEA SHORTS",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -979,7 +979,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MONTIS SHORTS",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -1009,7 +1009,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MONTIS SHORTS",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -1035,7 +1035,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MONTIS SHORTS",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -1065,7 +1065,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MOREL SHORTS",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -1091,7 +1091,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MATESO SHORTS",
   "b": "Bullpadel",
-  "r": 53,
+  "r": 55,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -1117,7 +1117,7 @@ const BULLPADEL_2026 = [
  {
   "n": "MATESO SHORTS",
   "b": "Bullpadel",
-  "r": 53,
+  "r": 55,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -1143,7 +1143,7 @@ const BULLPADEL_2026 = [
  {
   "n": "TANOEL SHORTS",
   "b": "Bullpadel",
-  "r": 53,
+  "r": 55,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -1173,7 +1173,7 @@ const BULLPADEL_2026 = [
  {
   "n": "TANOEL SHORTS",
   "b": "Bullpadel",
-  "r": 53,
+  "r": 55,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Shorts",
@@ -1203,7 +1203,7 @@ const BULLPADEL_2026 = [
  {
   "n": "BAINO TROUSERS",
   "b": "Bullpadel",
-  "r": 56,
+  "r": 60,
   "cat": "Padel Apparel",
   "g": "Men",
   "sub": "Trousers",
@@ -1349,7 +1349,7 @@ const BULLPADEL_2026 = [
  {
   "n": "ANDRA T-SHIRT",
   "b": "Bullpadel",
-  "r": 39,
+  "r": 40,
   "cat": "Padel Apparel",
   "g": "Women",
   "sub": "T-Shirt",
@@ -1375,7 +1375,7 @@ const BULLPADEL_2026 = [
  {
   "n": "OLENE T-SHIRT",
   "b": "Bullpadel",
-  "r": 39,
+  "r": 40,
   "cat": "Padel Apparel",
   "g": "Women",
   "sub": "T-Shirt",
@@ -1399,7 +1399,7 @@ const BULLPADEL_2026 = [
  {
   "n": "OLENE T-SHIRT",
   "b": "Bullpadel",
-  "r": 39,
+  "r": 40,
   "cat": "Padel Apparel",
   "g": "Women",
   "sub": "T-Shirt",
@@ -1425,7 +1425,7 @@ const BULLPADEL_2026 = [
  {
   "n": "TILIAN T-SHIRT",
   "b": "Bullpadel",
-  "r": 39,
+  "r": 40,
   "cat": "Padel Apparel",
   "g": "Women",
   "sub": "T-Shirt",
@@ -1449,7 +1449,7 @@ const BULLPADEL_2026 = [
  {
   "n": "PIANOR T-SHIRT",
   "b": "Bullpadel",
-  "r": 46,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Women",
   "sub": "T-Shirt",
@@ -1475,7 +1475,7 @@ const BULLPADEL_2026 = [
  {
   "n": "ELEVE TOP",
   "b": "Bullpadel",
-  "r": 42,
+  "r": 45,
   "cat": "Padel Apparel",
   "g": "Women",
   "sub": "Top",
@@ -1503,7 +1503,7 @@ const BULLPADEL_2026 = [
  {
   "n": "ODILIA SKIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Women",
   "sub": "Skirt",
@@ -1531,7 +1531,7 @@ const BULLPADEL_2026 = [
  {
   "n": "ODILIA SKIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Women",
   "sub": "Skirt",
@@ -1559,7 +1559,7 @@ const BULLPADEL_2026 = [
  {
   "n": "ODILIA SKIRT",
   "b": "Bullpadel",
-  "r": 49,
+  "r": 50,
   "cat": "Padel Apparel",
   "g": "Women",
   "sub": "Skirt",
@@ -1587,7 +1587,7 @@ const BULLPADEL_2026 = [
  {
   "n": "HACK VIBRAM",
   "b": "Bullpadel",
-  "r": 147,
+  "r": 150,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1627,7 +1627,7 @@ const BULLPADEL_2026 = [
  {
   "n": "HACK VIBRAM",
   "b": "Bullpadel",
-  "r": 147,
+  "r": 150,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1659,7 +1659,7 @@ const BULLPADEL_2026 = [
  {
   "n": "VERTEX VIBRAM",
   "b": "Bullpadel",
-  "r": 147,
+  "r": 150,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1691,7 +1691,7 @@ const BULLPADEL_2026 = [
  {
   "n": "VERTEX VIBRAM",
   "b": "Bullpadel",
-  "r": 147,
+  "r": 150,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1727,7 +1727,7 @@ const BULLPADEL_2026 = [
  {
   "n": "VERTEX VIBRAM",
   "b": "Bullpadel",
-  "r": 147,
+  "r": 150,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1757,7 +1757,7 @@ const BULLPADEL_2026 = [
  {
   "n": "NEURON",
   "b": "Bullpadel",
-  "r": 126,
+  "r": 130,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1785,7 +1785,7 @@ const BULLPADEL_2026 = [
  {
   "n": "NEURON",
   "b": "Bullpadel",
-  "r": 126,
+  "r": 130,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1813,7 +1813,7 @@ const BULLPADEL_2026 = [
  {
   "n": "XPLO VIBRAM",
   "b": "Bullpadel",
-  "r": 147,
+  "r": 150,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1841,7 +1841,7 @@ const BULLPADEL_2026 = [
  {
   "n": "XPLO VIBRAM",
   "b": "Bullpadel",
-  "r": 147,
+  "r": 150,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1877,7 +1877,7 @@ const BULLPADEL_2026 = [
  {
   "n": "XPLO VIBRAM",
   "b": "Bullpadel",
-  "r": 147,
+  "r": 150,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1937,7 +1937,7 @@ const BULLPADEL_2026 = [
  {
   "n": "IONIC",
   "b": "Bullpadel",
-  "r": 119,
+  "r": 120,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -1971,7 +1971,7 @@ const BULLPADEL_2026 = [
  {
   "n": "IONIC",
   "b": "Bullpadel",
-  "r": 119,
+  "r": 120,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -2003,7 +2003,7 @@ const BULLPADEL_2026 = [
  {
   "n": "INDIGA",
   "b": "Bullpadel",
-  "r": 77,
+  "r": 80,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -2031,7 +2031,7 @@ const BULLPADEL_2026 = [
  {
   "n": "INDIGA",
   "b": "Bullpadel",
-  "r": 77,
+  "r": 80,
   "cat": "Padel Shoes",
   "g": "Men",
   "sub": "Men's Shoes",
@@ -2059,7 +2059,7 @@ const BULLPADEL_2026 = [
  {
   "n": "VERTEX VIBRAM W",
   "b": "Bullpadel",
-  "r": 137,
+  "r": 140,
   "cat": "Padel Shoes",
   "g": "Women",
   "sub": "Women's Shoes",
@@ -2089,7 +2089,7 @@ const BULLPADEL_2026 = [
  {
   "n": "PEARL VIBRAM",
   "b": "Bullpadel",
-  "r": 137,
+  "r": 140,
   "cat": "Padel Shoes",
   "g": "Women",
   "sub": "Women's Shoes",
@@ -2119,7 +2119,7 @@ const BULLPADEL_2026 = [
  {
   "n": "ELITE",
   "b": "Bullpadel",
-  "r": 123,
+  "r": 130,
   "cat": "Padel Shoes",
   "g": "Women",
   "sub": "Women's Shoes",
@@ -2149,7 +2149,7 @@ const BULLPADEL_2026 = [
  {
   "n": "PRF COMFORT W",
   "b": "Bullpadel",
-  "r": 81,
+  "r": 85,
   "cat": "Padel Shoes",
   "g": "Women",
   "sub": "Women's Shoes",
@@ -2173,7 +2173,7 @@ const BULLPADEL_2026 = [
  {
   "n": "IONIC W",
   "b": "Bullpadel",
-  "r": 116,
+  "r": 120,
   "cat": "Padel Shoes",
   "g": "Women",
   "sub": "Women's Shoes",
