@@ -4,7 +4,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "HACK RACKET BAG",
   "b": "Bullpadel",
-  "r": 150,
+  "r": 105,
   "cat": "Padel Bags",
   "sub": "Racket Bag",
   "model": "HACK",
@@ -21,7 +21,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "HACK RACKET BAG",
   "b": "Bullpadel",
-  "r": 150,
+  "r": 105,
   "cat": "Padel Bags",
   "sub": "Racket Bag",
   "model": "HACK",
@@ -38,7 +38,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "VERTEX RACKET BAG",
   "b": "Bullpadel",
-  "r": 140,
+  "r": 98,
   "cat": "Padel Bags",
   "sub": "Racket Bag",
   "model": "VERTEX",
@@ -55,7 +55,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "VERTEX GEO RACKET BAG",
   "b": "Bullpadel",
-  "r": 140,
+  "r": 98,
   "cat": "Padel Bags",
   "sub": "Racket Bag",
   "model": "VERTEX GEO",
@@ -72,7 +72,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "ICON RACKET BAG",
   "b": "Bullpadel",
-  "r": 140,
+  "r": 98,
   "cat": "Padel Bags",
   "sub": "Racket Bag",
   "model": "ICON",
@@ -87,7 +87,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "NEURON RACKET BAG",
   "b": "Bullpadel",
-  "r": 140,
+  "r": 98,
   "cat": "Padel Bags",
   "sub": "Racket Bag",
   "model": "NEURON",
@@ -104,7 +104,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "XPLO RACKET BAG",
   "b": "Bullpadel",
-  "r": 115,
+  "r": 81,
   "cat": "Padel Bags",
   "sub": "Racket Bag",
   "model": "XPLO",
@@ -121,7 +121,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "XPLO RACKET BAG",
   "b": "Bullpadel",
-  "r": 115,
+  "r": 81,
   "cat": "Padel Bags",
   "sub": "Racket Bag",
   "model": "XPLO",
@@ -138,7 +138,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "WONDER RACKET BAG",
   "b": "Bullpadel",
-  "r": 115,
+  "r": 81,
   "cat": "Padel Bags",
   "sub": "Racket Bag",
   "model": "WONDER",
@@ -155,7 +155,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "VERTEX W RACKET BAG",
   "b": "Bullpadel",
-  "r": 140,
+  "r": 98,
   "cat": "Padel Bags",
   "sub": "Racket Bag",
   "model": "VERTEX W",
@@ -172,7 +172,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "TECH BACKPACK",
   "b": "Bullpadel",
-  "r": 135,
+  "r": 95,
   "cat": "Padel Bags",
   "sub": "Backpack",
   "model": "TECH",
@@ -189,7 +189,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "XPLO BACKPACK",
   "b": "Bullpadel",
-  "r": 110,
+  "r": 77,
   "cat": "Padel Bags",
   "sub": "Backpack",
   "model": "XPLO",
@@ -206,7 +206,7 @@ const BULLPADEL_BAGS_2026 = [
  {
   "n": "IONIC BACKPACK",
   "b": "Bullpadel",
-  "r": 85,
+  "r": 60,
   "cat": "Padel Bags",
   "sub": "Backpack",
   "model": "IONIC",
