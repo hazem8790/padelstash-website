@@ -647,6 +647,8 @@ footer h5::after{content:"";display:block;width:28px;height:3px;background:var(-
    false = website shows RACKETS ONLY (apparel, shoes & bags are hidden but kept in the files).
    true  = show apparel, shoes & bags again. */
 const SHOW_CLOTHING=false;
+/* false = hide the 8 Bullpadel Mexico special-edition rackets (names with "MX"); true = show them again. */
+const SHOW_MEXICO=false;
 const CLOTHING_CATS=["Men's Apparel","Women's Apparel",'Padel Apparel','Padel Shoes','Padel Bags'];
 const U='images/';
 const PRODUCTS=[
@@ -699,6 +701,7 @@ const PRODUCTS=[
  {n:'GENIUS 18K ATTACK 27',b:'Nox',r:400,stock:0,img:['2026/12/PAGENIUSAT1827_1.png']},
  {n:'GENIUS 12K XTREM ATTACK 27',b:'Nox',r:400,stock:0,img:['2026/12/PAGENIUSAT1227_1.png']},
 ].map(p=>({...p,cat:'Padel Rackets',season:'2027',img:p.img.map(x=>U+x)}))
+ .filter(p=>SHOW_MEXICO||!/ MX /.test(p.n))
  /* Bullpadel 2026 clothes + shoes live in bullpadel-2026.js (generated from "BULLPADEL CLOTHES AND SHOES 1 2026.xlsx") */
  .concat(SHOW_CLOTHING&&typeof BULLPADEL_2026!=='undefined'?BULLPADEL_2026:[])
  .concat(SHOW_CLOTHING&&typeof BULLPADEL_BAGS_2026!=='undefined'?BULLPADEL_BAGS_2026:[])
@@ -817,10 +820,10 @@ dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);clearInterval(timer);t
 
 /* ================= Cart ================= */
 // cart keys: "id" or "id|size"
-let cart=store.get('ps_cart',{});
+let cart=store.get('ps_cart_v2',{});
 const keyProd=k=>PRODUCTS[k.split('|')[0]], keySize=k=>k.split('|')[1]||'';
 const lineName=k=>{const p=keyProd(k),s=keySize(k);return p.n+(p.color?' – '+p.color:'')+(s?' – Size '+s:'')};
-function saveCart(){store.set('ps_cart',cart);renderCart()}
+function saveCart(){store.set('ps_cart_v2',cart);renderCart()}
 function addToCart(id,size){const p=PRODUCTS[id];
   if(p.sizes&&p.sizes.length&&!size){showProduct(id,true);return}
   if(totalStock(p)===0){toast(`Sorry, ${p.n} is out of stock`);return false}
@@ -903,13 +906,13 @@ document.addEventListener('click',e=>{
 const CMP_MAX=4;
 const SPEC_ROWS=[['for','For'],['level','Player level'],['style','Play style'],['shape','Shape'],['weight','Weight'],['balance','Balance'],['feel','Feel / touch'],['core','Core (rubber)'],['face','Face'],['thick','Thickness'],['surface','Hitting surface'],['finish','Surface texture']];
 const specOf=p=>(typeof RACKET_SPECS!=='undefined'&&RACKET_SPECS[p.n])||{};
-let cmp=store.get('ps_compare',[]).filter(id=>PRODUCTS[id]&&PRODUCTS[id].cat==='Padel Rackets');
+let cmp=store.get('ps_compare_v2',[]).filter(id=>PRODUCTS[id]&&PRODUCTS[id].cat==='Padel Rackets');
 const inCmp=id=>cmp.includes(id);
 function toggleCmp(id){
   if(!PRODUCTS[id]||PRODUCTS[id].cat!=='Padel Rackets')return;
   if(inCmp(id))cmp=cmp.filter(x=>x!==id);
   else{if(cmp.length>=CMP_MAX){toast(`You can compare up to ${CMP_MAX} rackets`);return}cmp.push(id);toast(`${PRODUCTS[id].n} added to compare`)}
-  store.set('ps_compare',cmp);syncCmp();
+  store.set('ps_compare_v2',cmp);syncCmp();
   if($('#compareModal').classList.contains('on')){cmp.length?renderCompare():closeAll()}
 }
 function syncCmp(){
@@ -942,7 +945,7 @@ function renderCompare(){
   $('#cmpTable').innerHTML=`<table class="ctable" style="--cols:${ps.length}"><thead><tr><th class="corner"></th>${head}${more}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 $('#cmpGo').addEventListener('click',()=>{if(cmp.length<2)return;renderCompare();open($('#compareModal'))});
-$('#cmpClear').addEventListener('click',()=>{cmp=[];store.set('ps_compare',cmp);syncCmp()});
+$('#cmpClear').addEventListener('click',()=>{cmp=[];store.set('ps_compare_v2',cmp);syncCmp()});
 $('#cmpDiff').addEventListener('change',renderCompare);
 $('#compareModal').addEventListener('click',e=>{if(e.target.id==='compareModal')closeAll()});
 // keep card buttons in sync whenever lists are re-rendered
@@ -950,7 +953,7 @@ new MutationObserver(()=>{clearTimeout(window._cmpT);window._cmpT=setTimeout(syn
 syncCmp();
 
 /* ================= Search panel ================= */
-const SP_TAGS=SHOW_CLOTHING?['Metalbone','Hack','Vertex','Genius','Shoes','Backpack','Women']:['Metalbone','Hack','Vertex','Genius','Xplo','Neuron','Mexico'];
+const SP_TAGS=SHOW_CLOTHING?['Metalbone','Hack','Vertex','Genius','Shoes','Backpack','Women']:['Metalbone','Hack','Vertex','Genius','Xplo','Neuron',...(SHOW_MEXICO?['Mexico']:['Icon'])];
 $('#spTags').innerHTML='<span>Popular:</span>'+SP_TAGS.map(s=>`<button type="button" data-sptag="${s}">${s}</button>`).join('');
 function matches(q){q=q.trim().toLowerCase();if(!q)return[];const words=q.split(/\s+/);
   return PRODUCTS.filter(p=>{const h=[p.n,p.b,p.color,p.sub,p.cat,p.g,p.model].join(' ').toLowerCase();return words.every(w=>h.includes(w))})}
