@@ -850,7 +850,7 @@ $('#navList').innerHTML=NAV.map(([n,c,b])=>`<li><a href="#shop" data-cat-link="$
 $('#mnav').innerHTML=NAV.map(([n,c,b])=>`<li><a href="#shop" data-close data-cat-link="${c}" data-brand-link="${b}">${n}</a></li>`).join('');
 $('#cats').style.setProperty('--n',CATEGORIES.length);
 $('#cats').innerHTML=CATEGORIES.map(([t,img,c])=>`<a class="cat" href="#shop" data-cat-link="${c||t}" data-brand-link="All"><div class="ci"><img src="${U+img}" alt="" loading="lazy"></div><h3>${t}</h3></a>`).join('');
-$('#latest').innerHTML=PRODUCTS.filter(p=>p.cat==='Padel Rackets'&&totalStock(p)!==0).slice().reverse().slice(0,12).map(card).join('');
+{const L=PRODUCTS.filter(p=>p.cat==='Padel Rackets'&&totalStock(p)!==0);$('#latest').innerHTML=[...L.filter(p=>p.b==='Adidas'),...L.filter(p=>p.b!=='Adidas').reverse()].slice(0,24).map(card).join('');}
 $('#apparelCar').innerHTML=PRODUCTS.filter(p=>p.cat==='Padel Apparel').map(card).join('');
 $('#shoesCar').innerHTML=PRODUCTS.filter(p=>p.cat==='Padel Shoes').map(card).join('');
 $('#bagsCar').innerHTML=PRODUCTS.filter(p=>p.cat==='Padel Bags'&&totalStock(p)!==0).map(card).join('');
