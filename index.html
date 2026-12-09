@@ -179,6 +179,33 @@ section{margin-top:56px}
 .stock-note{font-size:12px;color:var(--muted);margin-top:8px}
 .stock{font-size:11px;font-weight:700;color:#3b7d0a;margin:0 0 4px}
 .stock.low{color:#d0021b}
+/* ---------- Checkout ---------- */
+.ckbox{width:min(980px,100%)}
+.ckbox h4{font-size:24px;margin-bottom:14px}
+.ckgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.ckcol h5{font-family:var(--title);font-size:15px;font-weight:800;font-style:italic;text-transform:uppercase;margin:16px 0 8px}
+.ckcol h5:first-child{margin-top:0}
+.ckcol label{display:block;font-size:13px;font-weight:600;margin-bottom:10px}
+.ckcol input,.ckcol textarea{display:block;width:100%;margin-top:5px;border:1.5px solid #ddd;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;resize:vertical;background:#fff}
+.ckcol input:focus,.ckcol textarea:focus{outline:none;border-color:var(--ink)}
+.opt{font-weight:400;color:var(--muted);font-size:12px}
+.ckopts{display:grid;gap:8px;margin-bottom:6px}
+.ckopt,.ckcol .ckopt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #ddd;border-radius:12px;padding:12px;cursor:pointer;margin:0!important}
+.ckcol .ckopt input{display:inline-block;width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:#111}
+.ckopt b{display:block;font-size:14px}.ckopt small{color:var(--muted);font-size:12px;font-weight:400}
+.ckopt:has(input:checked),.ckopt.on{border-color:var(--ink);background:#f7fde8}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cksum{background:var(--soft);border-radius:16px;padding:18px;align-self:start;position:sticky;top:0}
+.ckitem{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid #e6e6e6}
+.ckrow{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+.cktot{font-weight:800;font-size:18px;border-top:2px solid var(--ink);margin-top:6px;padding-top:10px}
+.ckbtn{width:100%;margin-top:14px;font-size:15px;padding:14px}
+.ckerr{background:#fde8e8;color:#a40000;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.ckerr a{color:#a40000;font-weight:700}
+.ckdone{text-align:center;padding:30px 10px}
+.ckdone p{margin:8px 0}
+.ckcheck{width:70px;height:70px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:38px;font-weight:900;margin:0 auto 14px}
+@media (max-width:760px){.ckgrid{grid-template-columns:1fr}.cksum{position:static}}
 /* ---------- Search panel ---------- */
 .spanel{position:fixed;left:0;right:0;top:0;z-index:100;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.18);transform:translateY(-105%);transition:transform .3s;max-height:90vh;overflow:auto;padding:18px 0 22px}
 .spanel.on{transform:none}
@@ -321,6 +348,8 @@ footer h5::after{content:"";display:block;width:28px;height:3px;background:var(-
 .df{padding:18px 20px;border-top:1px solid var(--line)}
 .df .tot{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:14px}
 .df .btn{width:100%;text-align:center}
+.df .btn:disabled{opacity:.5;cursor:not-allowed}
+.cod-note{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
 .mnav li{list-style:none;border-bottom:1px solid var(--line)}
 .mnav a{display:block;padding:14px 0;font-family:var(--title);font-weight:600;font-size:14px}
 
@@ -568,7 +597,7 @@ footer h5::after{content:"";display:block;width:28px;height:3px;background:var(-
 <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
   <div class="dh"><h4>Shopping Cart</h4><button data-close aria-label="Close">×</button></div>
   <div class="db" id="cartItems"></div>
-  <div class="df"><div class="tot"><span>Subtotal</span><span id="cartTotal">$0</span></div><a class="btn" id="checkout" href="#">Order on WhatsApp</a></div>
+  <div class="df"><div class="tot"><span>Subtotal</span><span id="cartTotal">$0</span></div><button class="btn" id="checkout">Checkout</button><p class="cod-note">Cash on delivery · Delivery from $5</p></div>
 </aside>
 
 <aside class="drawer left" id="menuDrawer" aria-label="Menu">
@@ -630,6 +659,58 @@ footer h5::after{content:"";display:block;width:28px;height:3px;background:var(-
     </form>
     <div class="sp-tags" id="spTags"></div>
     <div class="sp-results" id="spResults"></div>
+  </div>
+</div>
+
+<!-- Checkout -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="cbox ckbox">
+    <button class="mclose" data-close aria-label="Close">×</button>
+    <div id="ckForm">
+      <h4>Checkout</h4>
+      <form id="orderForm" novalidate>
+        <div class="ckgrid">
+          <div class="ckcol">
+            <h5>1. Your details</h5>
+            <label>Full name *<input name="name" autocomplete="name" required></label>
+            <label>Phone (WhatsApp) *<input name="phone" type="tel" autocomplete="tel" placeholder="+961 …" required></label>
+            <label>Email <span class="opt">(optional – for your order confirmation)</span><input name="email" type="email" autocomplete="email"></label>
+            <h5>2. Delivery</h5>
+            <label>Area / City *<input name="area" placeholder="e.g. Achrafieh, Jounieh, Tripoli…" required></label>
+            <label>Full address *<textarea name="address" rows="2" placeholder="Street, building, floor, landmark" required></textarea></label>
+            <div class="ckopts" id="ckDelivery">
+              <label class="ckopt"><input type="radio" name="delivery" value="standard" checked><span><b>Standard delivery – $5</b><small>3–5 working days · all over Lebanon</small></span></label>
+              <label class="ckopt"><input type="radio" name="delivery" value="sameday"><span><b>Same-day delivery – $10</b><small>Beirut / Matn area only</small></span></label>
+            </div>
+            <h5>3. Payment</h5>
+            <div class="ckopt on"><span><b>💵 Cash on delivery</b><small>Pay when your order arrives</small></span></div>
+            <label>Notes <span class="opt">(optional)</span><textarea name="notes" rows="2" placeholder="Anything we should know?"></textarea></label>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
+          <div class="ckcol cksum">
+            <h5>Your order</h5>
+            <div id="ckItems"></div>
+            <div class="ckrow"><span>Subtotal</span><span id="ckSub"></span></div>
+            <div class="ckrow"><span>Delivery</span><span id="ckDel"></span></div>
+            <div class="ckrow cktot"><span>Total</span><span id="ckTot"></span></div>
+            <p class="ckerr" id="ckErr" hidden></p>
+            <button class="btn ckbtn" type="submit" id="ckSubmit">Place order</button>
+            <p class="cod-note">You pay cash when your order arrives. We'll contact you to confirm.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div id="ckDone" hidden>
+      <div class="ckdone">
+        <div class="ckcheck">✓</div>
+        <h4>Thank you! Your order is placed.</h4>
+        <p>Order number <b id="ckNo"></b></p>
+        <p id="ckDoneTot"></p>
+        <p>We'll contact you on <b id="ckDonePhone"></b> to confirm your order and delivery time.</p>
+        <p class="opt">Questions? WhatsApp us on <a href="https://wa.me/96170518448" target="_blank" rel="noopener">+961 70 518 448</a></p>
+        <button class="btn" data-close>Continue shopping</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -720,6 +801,10 @@ const NAV=[['Shop All','All','All'],['Padel Rackets','Padel Rackets','All'],["Me
 // Shop filter tabs
 const CAT_TABS=['All','Padel Rackets',"Men's Apparel","Women's Apparel",'Padel Shoes','Padel Bags'];
 const catOf=p=>p.cat==='Padel Apparel'?(p.g==='Women'?"Women's Apparel":"Men's Apparel"):p.cat;
+/* Orders are sent to a Google Apps Script web app (adds a row to the 'Padel Stash Orders' Google Sheet + emails padelstash@gmail.com).
+   Paste the web app URL here. Empty = fall back to WhatsApp ordering. */
+const ORDER_ENDPOINT='https://script.google.com/macros/s/AKfycbyp3LS5UPCzz5RXOe2vovp2zITvYx84cSAsA2MZHKT05Zku_43OepoATwJRcyBdDJBINA/exec';
+const DELIVERY={standard:{fee:5,label:'Standard delivery (3–5 working days)'},sameday:{fee:10,label:'Same-day delivery (Beirut/Matn)'}};
 const WHATSAPP='96170518448'; // WhatsApp number for orders, digits only with country code (+961 70 518 448)
 
 /* ================= Helpers ================= */
@@ -836,9 +921,43 @@ function renderCart(){
   $('#cartTotal').textContent=money(total);
   $('#cartItems').innerHTML=ids.length?ids.map(k=>{const p=keyProd(k),s=keySize(k);return `<div class="citem"><img src="${p.img[0]}" alt=""><div><h5>${esc(p.n)}</h5>${p.color||s?`<div class="pcolor">${esc([p.color,s&&'Size '+s].filter(Boolean).join(' · '))}</div>`:''}<div class="price" style="font-size:13px">${priceHtml(p)}</div><div class="qty"><button data-q="${k}" data-d="-1">−</button>${cart[k]}<button data-q="${k}" data-d="1">+</button></div></div><button class="rm" data-rm="${k}">Remove</button></div>`}).join(''):'<p style="padding:30px 0;text-align:center;color:#777">No products in the cart.</p>';
   const lines=ids.map(k=>`${cart[k]} x ${lineName(k)} (${money(keyProd(k).price)})`).join('\n');
-  $('#checkout').href=`https://wa.me/${WHATSAPP||''}?text=${encodeURIComponent('Hello, I would like to order:\n'+lines+'\nTotal: '+money(total))}`;
-  $('#checkout').target='_blank';
+  $('#checkout').disabled=!ids.length;
+  window.__waOrder=`https://wa.me/${WHATSAPP||''}?text=${encodeURIComponent('Hello, I would like to order:\n'+lines+'\nTotal: '+money(total))}`;
 }
+/* ---------- Checkout ---------- */
+const cartLines=()=>Object.keys(cart).filter(k=>keyProd(k)).map(k=>{const p=keyProd(k),s=keySize(k);return {name:p.n,brand:p.b,color:p.color||'',size:s,qty:cart[k],price:p.price,line:cart[k]*p.price}});
+function ckRender(){
+  const items=cartLines(),sub=items.reduce((a,i)=>a+i.line,0),del=DELIVERY[$('#orderForm').delivery.value].fee;
+  $('#ckItems').innerHTML=items.map(i=>`<div class="ckitem"><span>${i.qty} × ${esc(i.name)}${i.color?' – '+esc(i.color):''}${i.size?' – Size '+esc(i.size):''}</span><b>${money(i.line)}</b></div>`).join('');
+  $('#ckSub').textContent=money(sub);$('#ckDel').textContent=money(del);$('#ckTot').textContent=money(sub+del);
+  return {items,sub,del,total:sub+del};
+}
+$('#checkout').addEventListener('click',()=>{
+  if(!cartLines().length)return;
+  if(!ORDER_ENDPOINT){window.open(window.__waOrder,'_blank');return}   // not set up yet -> WhatsApp
+  $('#ckForm').hidden=false;$('#ckDone').hidden=true;$('#ckErr').hidden=true;ckRender();open($('#checkoutModal'));
+});
+$('#ckDelivery').addEventListener('change',ckRender);
+const orderNo=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `PS-${String(d.getFullYear()).slice(2)}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}-${Math.random().toString(36).slice(2,5).toUpperCase()}`};
+$('#orderForm').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,err=$('#ckErr');err.hidden=true;
+  if(f.website.value)return;                                            // spam bot
+  const need=['name','phone','area','address'].filter(n=>!f[n].value.trim());
+  if(need.length){err.textContent='Please fill in: '+need.map(n=>({name:'full name',phone:'phone',area:'area / city',address:'address'})[n]).join(', ');err.hidden=false;f[need[0]].focus();return}
+  if(f.phone.value.replace(/\D/g,'').length<7){err.textContent='Please enter a valid phone number.';err.hidden=false;f.phone.focus();return}
+  const s=ckRender(),no=orderNo(),btn=$('#ckSubmit');
+  const order={orderNo:no,date:new Date().toISOString(),name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),area:f.area.value.trim(),address:f.address.value.trim(),
+    delivery:DELIVERY[f.delivery.value].label,deliveryFee:s.del,payment:'Cash on delivery',notes:f.notes.value.trim(),items:s.items,subtotal:s.sub,total:s.total};
+  btn.disabled=true;btn.textContent='Placing order…';
+  try{
+    const r=await fetch(ORDER_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(order)});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||'failed');
+    $('#ckNo').textContent=no;$('#ckDoneTot').textContent='Total to pay on delivery: '+money(s.total);$('#ckDonePhone').textContent=order.phone;
+    $('#ckForm').hidden=true;$('#ckDone').hidden=false;cart={};saveCart();f.reset();
+  }catch(x){
+    err.innerHTML=`Sorry, we couldn't send your order right now. <a href="${window.__waOrder}" target="_blank" rel="noopener">Send it on WhatsApp instead</a>.`;err.hidden=false;
+  }finally{btn.disabled=false;btn.textContent='Place order'}
+});
 $('#cartItems').addEventListener('click',e=>{
   const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
   if(q){const k=q.dataset.q,d=+q.dataset.d,max=stockOf(keyProd(k),keySize(k));
